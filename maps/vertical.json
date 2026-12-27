@@ -1,0 +1,105 @@
+{
+  "id": "vertical",
+  "name": "Flèche Verticale",
+  "description": "Arène fermée de 50 m de haut : tours d'équipe, flèche centrale, panneaux de wallrun et plateformes flottantes.",
+  "modes": ["tdm", "ffa"],
+  "killY": -20,
+  "env": {
+    "sky": "#120a1e",
+    "fog": ["#120a1e", 40, 140],
+    "ambient": ["#9a8ac0", 0.6],
+    "sun": { "color": "#ffe8d0", "intensity": 1.0, "dir": [0.3, -1, 0.2] }
+  },
+  "brushes": [
+    { "id": "floor", "pos": [0, -0.5, 0], "size": [40, 1, 40], "mat": "floor" },
+    { "id": "ceiling", "pos": [0, 50.5, 0], "size": [42, 1, 42], "mat": "metal" },
+    { "id": "wall_n", "pos": [0, 25, -20.5], "size": [42, 50, 1], "mat": "wall" },
+    { "id": "wall_s", "pos": [0, 25, 20.5], "size": [42, 50, 1], "mat": "wall" },
+    { "id": "wall_w", "pos": [-20.5, 25, 0], "size": [1, 50, 40], "mat": "wall" },
+    { "id": "wall_e", "pos": [20.5, 25, 0], "size": [1, 50, 40], "mat": "wall" },
+
+    { "id": "blue_tower", "pos": [-15.5, 10, 0], "size": [9, 20, 10], "mat": "blue" },
+    { "id": "blue_top_cover", "pos": [-11.3, 21, 0], "size": [0.6, 2, 6], "mat": "blue" },
+    { "id": "blue_ledge_1", "pos": [-9.5, 5, 0], "size": [3, 0.5, 6], "mat": "metal" },
+    { "id": "blue_ledge_2", "pos": [-9.5, 10, -3.5], "size": [3, 0.5, 3], "mat": "metal" },
+    { "id": "blue_ledge_3", "pos": [-9.5, 15, 3.5], "size": [3, 0.5, 3], "mat": "metal" },
+    { "id": "blue_corner_n", "pos": [-16, 8, -16], "size": [6, 0.6, 6], "mat": "blue" },
+    { "id": "blue_corner_s", "pos": [-16, 8, 16], "size": [6, 0.6, 6], "mat": "blue" },
+
+    { "id": "red_tower", "pos": [15.5, 10, 0], "size": [9, 20, 10], "mat": "red" },
+    { "id": "red_top_cover", "pos": [11.3, 21, 0], "size": [0.6, 2, 6], "mat": "red" },
+    { "id": "red_ledge_1", "pos": [9.5, 5, 0], "size": [3, 0.5, 6], "mat": "metal" },
+    { "id": "red_ledge_2", "pos": [9.5, 10, 3.5], "size": [3, 0.5, 3], "mat": "metal" },
+    { "id": "red_ledge_3", "pos": [9.5, 15, -3.5], "size": [3, 0.5, 3], "mat": "metal" },
+    { "id": "red_corner_n", "pos": [16, 8, -16], "size": [6, 0.6, 6], "mat": "red" },
+    { "id": "red_corner_s", "pos": [16, 8, 16], "size": [6, 0.6, 6], "mat": "red" },
+
+    { "id": "spire", "pos": [0, 15, 0], "size": [4, 30, 4], "mat": "mid" },
+    { "id": "spire_top", "pos": [0, 30.3, 0], "size": [10, 0.6, 10], "mat": "mid" },
+    { "id": "spire_top_cover_n", "pos": [0, 31.2, -4.7], "size": [4, 1.2, 0.6], "mat": "mid" },
+    { "id": "spire_top_cover_s", "pos": [0, 31.2, 4.7], "size": [4, 1.2, 0.6], "mat": "mid" },
+    { "id": "float_n", "pos": [0, 10, -10], "size": [8, 0.6, 4], "mat": "metal" },
+    { "id": "float_s", "pos": [0, 10, 10], "size": [8, 0.6, 4], "mat": "metal" },
+    { "id": "float_w", "pos": [-7, 16, 0], "size": [4, 0.6, 8], "mat": "metal" },
+    { "id": "float_e", "pos": [7, 16, 0], "size": [4, 0.6, 8], "mat": "metal" },
+    { "id": "float_hn", "pos": [-8, 24, -12], "size": [5, 0.6, 5], "mat": "metal" },
+    { "id": "float_hs", "pos": [8, 24, 12], "size": [5, 0.6, 5], "mat": "metal" },
+    { "id": "high_corner_ne", "pos": [16, 28, -16], "size": [6, 0.6, 6], "mat": "metal" },
+    { "id": "high_corner_sw", "pos": [-16, 28, 16], "size": [6, 0.6, 6], "mat": "metal" },
+
+    { "id": "wallrun_n", "pos": [0, 14, -16], "size": [16, 20, 1], "mat": "wall" },
+    { "id": "wallrun_s", "pos": [0, 14, 16], "size": [16, 20, 1], "mat": "wall" },
+    { "id": "wallrun_hi_w", "pos": [-12, 36, 0], "size": [1, 14, 12], "mat": "wall" },
+    { "id": "wallrun_hi_e", "pos": [12, 36, 0], "size": [1, 14, 12], "mat": "wall" },
+
+    { "id": "crate_1", "pos": [-6, 1, -6], "size": [2, 2, 2], "mat": "trim" },
+    { "id": "crate_2", "pos": [6, 1, 6], "size": [2, 2, 2], "mat": "trim" },
+    { "id": "crate_3", "pos": [-6, 1, 6], "size": [2, 2, 2], "mat": "trim" },
+    { "id": "crate_4", "pos": [6, 1, -6], "size": [2, 2, 2], "mat": "trim" },
+    { "id": "crate_5", "pos": [0, 0.75, -18], "size": [4, 1.5, 2], "mat": "trim" },
+    { "id": "crate_6", "pos": [0, 0.75, 18], "size": [4, 1.5, 2], "mat": "trim" }
+  ],
+  "spawns": {
+    "blue": [
+      { "pos": [-16, 20, -3], "yaw": 270 },
+      { "pos": [-16, 20, 3], "yaw": 270 },
+      { "pos": [-14, 20, 0], "yaw": 270 },
+      { "pos": [-17, 0, -12], "yaw": 270 },
+      { "pos": [-17, 0, 12], "yaw": 270 },
+      { "pos": [-16, 8.3, -16], "yaw": 270 }
+    ],
+    "red": [
+      { "pos": [16, 20, -3], "yaw": 90 },
+      { "pos": [16, 20, 3], "yaw": 90 },
+      { "pos": [14, 20, 0], "yaw": 90 },
+      { "pos": [17, 0, -12], "yaw": 90 },
+      { "pos": [17, 0, 12], "yaw": 90 },
+      { "pos": [16, 8.3, 16], "yaw": 90 }
+    ],
+    "ffa": [
+      { "pos": [-17, 0, -15] },
+      { "pos": [17, 0, 15] },
+      { "pos": [-17, 0, 15] },
+      { "pos": [17, 0, -15] },
+      { "pos": [-15.5, 20, 0] },
+      { "pos": [15.5, 20, 0] },
+      { "pos": [0, 30.6, 0] },
+      { "pos": [0, 10.3, -10] },
+      { "pos": [0, 10.3, 10] }
+    ]
+  },
+  "callouts": [
+    { "name": "Sommet", "team": "neutral", "pos": [0, 40, 0], "size": [40, 20, 40] },
+    { "name": "Tour Bleue", "team": "blue", "pos": [-15.5, 15, 0], "size": [9, 30, 40] },
+    { "name": "Tour Rouge", "team": "red", "pos": [15.5, 15, 0], "size": [9, 30, 40] },
+    { "name": "Flèche", "team": "neutral", "pos": [0, 20, 0], "size": [22, 20, 40] },
+    { "name": "Rez-de-chaussée", "team": "neutral", "pos": [0, 5, 0], "size": [22, 10, 40] }
+  ],
+  "lights": [
+    { "type": "point", "pos": [-15, 24, 0], "color": "#3b82ff", "intensity": 3, "distance": 30 },
+    { "type": "point", "pos": [15, 24, 0], "color": "#ff4d4d", "intensity": 3, "distance": 30 },
+    { "type": "point", "pos": [0, 34, 0], "color": "#ffd24a", "intensity": 3, "distance": 30 },
+    { "type": "point", "pos": [0, 6, 0], "color": "#c8a0ff", "intensity": 2, "distance": 26 },
+    { "type": "point", "pos": [0, 44, 0], "color": "#ffffff", "intensity": 1.5, "distance": 30 }
+  ]
+}

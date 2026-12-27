@@ -1,0 +1,121 @@
+{
+  "id": "arena_1",
+  "name": "Arène Symétrique",
+  "description": "Map compétitive en miroir : bases surélevées, tour centrale, couloirs latéraux à wallrun.",
+  "modes": ["tdm", "ffa"],
+  "killY": -25,
+  "env": {
+    "sky": "#0b1220",
+    "fog": ["#0b1220", 70, 190],
+    "ambient": ["#8a96b8", 0.55],
+    "sun": { "color": "#ffffff", "intensity": 1.25, "dir": [-0.35, -1, -0.25] }
+  },
+  "brushes": [
+    { "id": "floor", "pos": [0, -0.5, 0], "size": [60, 1, 100], "mat": "floor" },
+    { "id": "wall_n", "pos": [0, 8, -50.5], "size": [62, 16, 1], "mat": "wall" },
+    { "id": "wall_s", "pos": [0, 8, 50.5], "size": [62, 16, 1], "mat": "wall" },
+    { "id": "wall_w", "pos": [-30.5, 8, 0], "size": [1, 16, 100], "mat": "wall" },
+    { "id": "wall_e", "pos": [30.5, 8, 0], "size": [1, 16, 100], "mat": "wall" },
+
+    { "id": "blue_base", "pos": [0, 1.5, -44], "size": [20, 3, 12], "mat": "blue" },
+    { "id": "blue_cover", "pos": [0, 4, -39.2], "size": [6, 2, 0.6], "mat": "blue" },
+    { "id": "blue_cover_w", "pos": [-8, 3.6, -40.5], "size": [0.6, 1.2, 3], "mat": "blue" },
+    { "id": "blue_cover_e", "pos": [8, 3.6, -40.5], "size": [0.6, 1.2, 3], "mat": "blue" },
+    { "id": "blue_step_5", "pos": [0, 1.25, -37.5], "size": [6, 2.5, 1], "mat": "trim" },
+    { "id": "blue_step_4", "pos": [0, 1.0, -36.5], "size": [6, 2.0, 1], "mat": "trim" },
+    { "id": "blue_step_3", "pos": [0, 0.75, -35.5], "size": [6, 1.5, 1], "mat": "trim" },
+    { "id": "blue_step_2", "pos": [0, 0.5, -34.5], "size": [6, 1.0, 1], "mat": "trim" },
+    { "id": "blue_step_1", "pos": [0, 0.25, -33.5], "size": [6, 0.5, 1], "mat": "trim" },
+    { "id": "blue_strip", "pos": [0, 0.02, -31], "size": [58, 0.04, 0.5], "mat": "blue", "emissive": true, "portalable": false, "solid": false },
+
+    { "id": "red_base", "pos": [0, 1.5, 44], "size": [20, 3, 12], "mat": "red" },
+    { "id": "red_cover", "pos": [0, 4, 39.2], "size": [6, 2, 0.6], "mat": "red" },
+    { "id": "red_cover_w", "pos": [-8, 3.6, 40.5], "size": [0.6, 1.2, 3], "mat": "red" },
+    { "id": "red_cover_e", "pos": [8, 3.6, 40.5], "size": [0.6, 1.2, 3], "mat": "red" },
+    { "id": "red_step_5", "pos": [0, 1.25, 37.5], "size": [6, 2.5, 1], "mat": "trim" },
+    { "id": "red_step_4", "pos": [0, 1.0, 36.5], "size": [6, 2.0, 1], "mat": "trim" },
+    { "id": "red_step_3", "pos": [0, 0.75, 35.5], "size": [6, 1.5, 1], "mat": "trim" },
+    { "id": "red_step_2", "pos": [0, 0.5, 34.5], "size": [6, 1.0, 1], "mat": "trim" },
+    { "id": "red_step_1", "pos": [0, 0.25, 33.5], "size": [6, 0.5, 1], "mat": "trim" },
+    { "id": "red_strip", "pos": [0, 0.02, 31], "size": [58, 0.04, 0.5], "mat": "red", "emissive": true, "portalable": false, "solid": false },
+
+    { "id": "mid_tower", "pos": [0, 2, 0], "size": [8, 4, 8], "mat": "mid" },
+    { "id": "mid_wall_w", "pos": [-3.7, 5, 0], "size": [0.6, 2, 4], "mat": "mid" },
+    { "id": "mid_wall_e", "pos": [3.7, 5, 0], "size": [0.6, 2, 4], "mat": "mid" },
+    { "id": "mid_step_n", "pos": [0, 1, -5], "size": [3, 2, 2], "mat": "trim" },
+    { "id": "mid_step_s", "pos": [0, 1, 5], "size": [3, 2, 2], "mat": "trim" },
+    { "id": "mid_low_w", "pos": [-10, 0.75, 0], "size": [1, 1.5, 6], "mat": "trim" },
+    { "id": "mid_low_e", "pos": [10, 0.75, 0], "size": [1, 1.5, 6], "mat": "trim" },
+    { "id": "mid_ceiling", "pos": [0, 15, 0], "size": [16, 1, 16], "mat": "metal" },
+
+    { "id": "pillar_nw", "pos": [-12, 5, -15], "size": [2, 10, 2], "mat": "metal" },
+    { "id": "pillar_ne", "pos": [12, 5, -15], "size": [2, 10, 2], "mat": "metal" },
+    { "id": "pillar_sw", "pos": [-12, 5, 15], "size": [2, 10, 2], "mat": "metal" },
+    { "id": "pillar_se", "pos": [12, 5, 15], "size": [2, 10, 2], "mat": "metal" },
+
+    { "id": "wallrun_w", "pos": [-20, 5, 0], "size": [1, 10, 28], "mat": "wall" },
+    { "id": "wallrun_e", "pos": [20, 5, 0], "size": [1, 10, 28], "mat": "wall" },
+    { "id": "catwalk_w", "pos": [-25.25, 6, 0], "size": [9.5, 0.5, 24], "mat": "metal" },
+    { "id": "catwalk_e", "pos": [25.25, 6, 0], "size": [9.5, 0.5, 24], "mat": "metal" },
+    { "id": "crate_w1", "pos": [-25, 1, -12], "size": [3, 2, 3], "mat": "trim" },
+    { "id": "crate_w2", "pos": [-25, 1, 12], "size": [3, 2, 3], "mat": "trim" },
+    { "id": "crate_e1", "pos": [25, 1, 12], "size": [3, 2, 3], "mat": "trim" },
+    { "id": "crate_e2", "pos": [25, 1, -12], "size": [3, 2, 3], "mat": "trim" },
+
+    { "id": "cover_1", "pos": [-7, 1, -22], "size": [4, 2, 1.5], "mat": "trim" },
+    { "id": "cover_2", "pos": [7, 1, -22], "size": [4, 2, 1.5], "mat": "trim" },
+    { "id": "cover_3", "pos": [-7, 1, 22], "size": [4, 2, 1.5], "mat": "trim" },
+    { "id": "cover_4", "pos": [7, 1, 22], "size": [4, 2, 1.5], "mat": "trim" }
+  ],
+  "spawns": {
+    "blue": [
+      { "pos": [-6, 3, -46], "yaw": 180 },
+      { "pos": [6, 3, -46], "yaw": 180 },
+      { "pos": [0, 3, -48], "yaw": 180 },
+      { "pos": [-8, 3, -43], "yaw": 180 },
+      { "pos": [8, 3, -43], "yaw": 180 },
+      { "pos": [-25, 0, -44], "yaw": 180 },
+      { "pos": [25, 0, -44], "yaw": 180 }
+    ],
+    "red": [
+      { "pos": [-6, 3, 46], "yaw": 0 },
+      { "pos": [6, 3, 46], "yaw": 0 },
+      { "pos": [0, 3, 48], "yaw": 0 },
+      { "pos": [-8, 3, 43], "yaw": 0 },
+      { "pos": [8, 3, 43], "yaw": 0 },
+      { "pos": [-25, 0, 44], "yaw": 0 },
+      { "pos": [25, 0, 44], "yaw": 0 }
+    ],
+    "ffa": [
+      { "pos": [-25, 0, -30] },
+      { "pos": [25, 0, 30] },
+      { "pos": [-25, 0, 30] },
+      { "pos": [25, 0, -30] },
+      { "pos": [0, 3, -46] },
+      { "pos": [0, 3, 46] },
+      { "pos": [-15, 0, -7] },
+      { "pos": [15, 0, 7] },
+      { "pos": [-25, 6.25, 0] },
+      { "pos": [25, 6.25, 0] }
+    ]
+  },
+  "callouts": [
+    { "name": "Base Bleue", "team": "blue", "pos": [0, 8, -44], "size": [60, 20, 12] },
+    { "name": "Base Rouge", "team": "red", "pos": [0, 8, 44], "size": [60, 20, 12] },
+    { "name": "Passerelle Ouest", "team": "neutral", "pos": [-25.25, 10, 0], "size": [9.5, 8, 24] },
+    { "name": "Passerelle Est", "team": "neutral", "pos": [25.25, 10, 0], "size": [9.5, 8, 24] },
+    { "name": "Couloir Ouest", "team": "neutral", "pos": [-25, 3, 0], "size": [10, 6, 28] },
+    { "name": "Couloir Est", "team": "neutral", "pos": [25, 3, 0], "size": [10, 6, 28] },
+    { "name": "Tour Mid", "team": "neutral", "pos": [0, 6, 0], "size": [8, 4, 8] },
+    { "name": "Mid", "team": "neutral", "pos": [0, 8, 0], "size": [40, 20, 28] },
+    { "name": "Côté Bleu", "team": "blue", "pos": [0, 8, -26], "size": [60, 20, 24] },
+    { "name": "Côté Rouge", "team": "red", "pos": [0, 8, 26], "size": [60, 20, 24] }
+  ],
+  "lights": [
+    { "type": "point", "pos": [0, 7, -44], "color": "#3b82ff", "intensity": 3, "distance": 28 },
+    { "type": "point", "pos": [0, 7, 44], "color": "#ff4d4d", "intensity": 3, "distance": 28 },
+    { "type": "point", "pos": [0, 9, 0], "color": "#ffd24a", "intensity": 2.5, "distance": 26 },
+    { "type": "point", "pos": [-25, 4, 0], "color": "#9fd2ff", "intensity": 1.5, "distance": 18 },
+    { "type": "point", "pos": [25, 4, 0], "color": "#9fd2ff", "intensity": 1.5, "distance": 18 }
+  ]
+}

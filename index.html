@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arena Rift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="style.min.css" />
+</head>
+<body>
+  <div id="game"></div>
+  <section id="screen-connect" class="screen overlay" hidden>
+    <div class="panel center-panel">
+      <div class="spinner" id="connect-spinner"></div>
+      <h2 id="connect-title">Connexion au serveur...</h2>
+      <p id="connect-detail" class="muted"></p>
+      <div class="row gap">
+        <button id="btn-connect-retry" class="btn" hidden>Réessayer</button>
+        <button id="btn-connect-offline" class="btn ghost">Jouer hors-ligne (bots)</button>
+        <button id="btn-connect-menu" class="btn ghost" hidden>Menu</button>
+      </div>
+    </div>
+  </section>
+  <section id="screen-menu" class="screen menu-screen" hidden>
+    <header class="menu-top">
+      <div class="logo">
+        <h1>ARENA<span>RIFT</span></h1>
+        <p>FPS d'arène · portails · mouvement avancé</p>
+      </div>
+      <div class="grow"></div>
+      <button id="btn-daily" class="chip daily" hidden><img class="cur-ic" src="img/icons/daily.png" alt="" />Bonus du jour <b>+150 ◆</b></button>
+      <button id="btn-wallet" class="chip wallet" title="Éclats : monnaie virtuelle gagnée en jouant"><img class="cur-ic" src="img/icons/eclats.png" alt="" /><b id="menu-balance">0</b></button>
+      <button id="btn-nova" class="chip wallet nova" title="Novas : monnaie premium" aria-haspopup="dialog"><img class="cur-ic" src="img/icons/nova.png" alt="Novas" /><b id="menu-novas">…</b></button>
+      <div class="chip player-chip" title="Ton profil">
+        <div class="level-badge" id="prog-level">1</div>
+        <div class="pc-info">
+          <input id="input-name" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Ton pseudo" aria-label="Pseudo" />
+          <div class="xp-bar"><div id="prog-xp-fill"></div></div>
+          <div class="pc-xp" id="prog-xp-text">0 / 500 XP</div>
+        </div>
+      </div>
+      <button id="btn-menu-settings" class="chip icon" title="Paramètres" aria-label="Paramètres"><img src="img/icons/settings.png" alt="" /></button>
+    </header>
+    <div class="home">
+      <div class="home-main">
+        <button id="btn-play" class="play-hero">
+          <span class="ph-shine"></span>
+          <span class="ph-kicker">3 modes de jeu</span>
+          <span class="ph-title">JOUER</span>
+          <span class="ph-sub" id="play-sub">Choisis ton mode, on te met avec les autres joueurs</span>
+          <span class="ph-arrow"><img src="img/icons/play.png" alt="" /></span>
+        </button>
+        <div class="home-friends">
+          <button id="btn-private" class="friend-btn"><img src="img/icons/private.png" alt="" />
+            <span><b>Salon privé</b><small>Crée un code pour tes amis</small></span>
+          </button>
+          <div class="join-box"><img src="img/icons/key.png" alt="" />
+            <input id="input-code" maxlength="6" autocomplete="off" spellcheck="false" placeholder="CODE AMI" aria-label="Code du salon" />
+            <button id="btn-join" class="btn small">Rejoindre</button>
+          </div>
+        </div>
+        <p id="menu-error" class="error" hidden></p>
+        <p id="menu-net-status" class="net-status"></p>
+      </div>
+      <div class="home-side">
+        <button class="hub-card shop" id="btn-open-shop">
+          <span class="hub-icon"><img src="img/icons/shop.png" alt="" /></span>
+          <span class="hub-txt">
+            <span class="hub-kicker">Boutique</span>
+            <b>Skins d'armes</b>
+            <small id="menu-shop-hint">Offres du jour à −25 %</small>
+          </span>
+          <span class="hub-badge">−25 %</span>
+        </button>
+        <button class="hub-card locker" id="btn-open-locker">
+          <span class="hub-icon"><img src="img/icons/locker.png" alt="" /></span>
+          <span class="hub-txt">
+            <span class="hub-kicker">Casier</span>
+            <b>Ton équipement</b>
+            <small id="menu-locker-hint">Skins d'armes, portails, optiques</small>
+          </span>
+        </button>
+        <div class="career">
+          <div class="career-head"><span>Carrière</span></div>
+          <div class="stat-tiles" id="prog-totals"></div>
+        </div>
+      </div>
+    </div>
+    <footer class="menu-foot"><span class="kbd">ZQSD</span> bouger <i>·</i> <span class="kbd">Espace</span> sauts &amp; jetpack <i>·</i> <span class="kbd">Maj</span> sprint <i>·</i> <span class="kbd">C</span> glissade <i>·</i> <span class="kbd">Q</span><span class="kbd">E</span> portails <i>·</i> <span class="kbd">1</span><span class="kbd">2</span> armes <i>·</i> <span class="kbd">Tab</span> scores</footer>
+    <div id="mode-modal" class="modal mode-modal" role="dialog" aria-modal="true" aria-labelledby="mode-title" hidden>
+      <div class="mode-wrap">
+        <header class="mode-head">
+          <div>
+            <h2 id="mode-title">Choisis ton mode</h2>
+            <p class="muted">Tu rejoins la partie en cours s'il y en a une. Sinon tu en lances une, et des bots complètent.</p>
+          </div>
+          <button id="btn-mode-close" class="btn ghost small">Retour</button>
+        </header>
+        <div class="mode-cards" id="mode-cards">
+          <button class="mode-card m-tdm" data-mode="tdm">
+            <span class="mc-art"><img src="img/icons/ak.png" alt="" /><img class="flip" src="img/icons/ak.png" alt="" /></span>
+            <span class="mc-name">Équipes</span>
+            <span class="mc-desc">4 contre 4. La première équipe à 25 kills gagne.</span>
+            <span class="mc-live" data-live="tdm"></span>
+          </button>
+          <button class="mode-card m-ffa" data-mode="ffa">
+            <span class="mc-art"><img src="img/icons/blade.png" alt="" /><img class="flip" src="img/icons/sniper.png" alt="" /></span>
+            <span class="mc-name">Chacun pour soi</span>
+            <span class="mc-desc">6 joueurs, aucun allié. Premier à 25 kills.</span>
+            <span class="mc-live" data-live="ffa"></span>
+          </button>
+          <button class="mode-card m-gold" data-mode="gold">
+            <span class="mc-art solo"><img src="img/icons/revolver.png" alt="" /></span>
+            <span class="mc-name">Revolver d'or</span>
+            <span class="mc-desc">La même arme pour les 6 joueurs. Une balle, un kill.</span>
+            <span class="mc-live" data-live="gold"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="private-modal" class="modal" hidden>
+      <div class="panel modal-box">
+        <h2>Salon privé</h2>
+        <p class="muted small">Un code est créé : donne-le à tes amis pour qu'ils te rejoignent avec « Rejoindre ».</p>
+        <div class="field">
+          <span>Mode</span>
+          <div class="seg" id="priv-mode">
+            <button data-v="tdm" class="active">Équipes</button>
+            <button data-v="ffa">Chacun pour soi</button>
+            <button data-v="gold">Revolver d'or</button>
+          </div>
+        </div>
+        <div class="field">
+          <span>Bots</span>
+          <div class="seg" id="priv-bots">
+            <button data-v="1" class="active">Compléter avec des bots</button>
+            <button data-v="0">Sans bots</button>
+          </div>
+        </div>
+        <div class="row gap modal-actions">
+          <button id="btn-private-cancel" class="btn ghost">Annuler</button>
+          <div class="grow"></div>
+          <button id="btn-create" class="btn primary">Créer le salon</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="nova-modal" class="modal nova-modal" role="dialog" aria-modal="true" aria-labelledby="nova-title" hidden>
+    <div class="panel modal-box nova-box">
+      <header class="nova-head">
+        <img src="img/icons/nova.png" alt="" />
+        <div><h2 id="nova-title">Novas</h2><b id="nova-balance">…</b></div>
+        <button id="btn-nova-close" class="btn ghost small">Fermer</button>
+      </header>
+      <p id="nova-text"></p>
+      <div id="nova-packs" class="nova-packs" hidden></div>
+      <div id="nova-confirm" class="nova-confirm" hidden>
+        <label><input type="checkbox" id="nova-ok" /><span>J'ai 18 ans ou l'accord d'un parent. Je veux recevoir mes Novas tout de suite et je renonce donc à mon droit de rétractation de 14 jours.</span></label>
+        <button id="btn-nova-pay" class="btn primary wide" disabled>Payer</button>
+      </div>
+      <section id="nova-account" class="nova-account" hidden>
+        <div class="nova-id">
+          <span>ID joueur <b id="nova-id"></b></span>
+          <button id="btn-nova-copy" class="btn ghost small">Copier</button>
+        </div>
+        <p id="nova-secured" class="nova-secured"></p>
+        <div class="nova-acts">
+          <button id="btn-nova-secure" class="btn small">Protéger mon compte</button>
+          <button id="btn-nova-login" class="btn ghost small">J'ai déjà un compte</button>
+        </div>
+        <form id="nova-form" class="nova-form" hidden>
+          <div id="nf-id-row"><label for="nf-id">ID joueur</label><input id="nf-id" maxlength="9" autocomplete="username" spellcheck="false" placeholder="ABCD-EFGH" /></div>
+          <div id="nf-old-row"><label for="nf-old">Mot de passe actuel</label><input id="nf-old" type="password" maxlength="72" autocomplete="current-password" /></div>
+          <div><label for="nf-pass" id="nf-pass-label">Mot de passe</label><input id="nf-pass" type="password" maxlength="72" required /></div>
+          <p id="nf-help" class="muted"></p>
+          <button id="nf-go" class="btn primary">Enregistrer</button>
+        </form>
+      </section>
+      <p id="nova-msg" class="nova-msg" role="status"></p>
+    </div>
+  </div>
+  <section id="screen-mm" class="screen overlay mm-screen" hidden>
+    <div class="mm-box">
+      <div class="mm-scan"><i></i><i></i><i></i><span id="mm-count">1/8</span></div>
+      <div class="mm-kicker" id="mm-kicker">Partie rapide · Équipes</div>
+      <h2 id="mm-title">Recherche d'une partie…</h2>
+      <div class="mm-status" id="mm-status"></div>
+      <div class="mm-slots" id="mm-slots"></div>
+      <button id="btn-mm-cancel" class="btn ghost">Annuler</button>
+    </div>
+  </section>
+  <section id="screen-shop" class="screen overlay shop-screen" hidden>
+    <div class="shop-wrap panel">
+      <header class="shop-head">
+        <button id="btn-shop-back" class="btn ghost small">← Retour</button>
+        <h2 id="shop-title">Boutique</h2>
+        <div class="seg small-seg" id="shop-mode">
+          <button data-mode="shop" class="active">Boutique</button>
+          <button data-mode="locker">Casier</button>
+        </div>
+        <div class="grow"></div>
+        <div class="chip wallet"><img class="cur-ic" src="img/icons/eclats.png" alt="Éclats" /><b id="shop-balance">0</b></div>
+        <button id="btn-shop-nova" class="chip wallet nova" title="Obtenir des Novas"><img class="cur-ic" src="img/icons/nova.png" alt="Novas" /><b id="shop-novas">…</b></button>
+      </header>
+      <div class="shop-body">
+        <nav class="shop-tabs" id="shop-tabs"></nav>
+        <div class="shop-main">
+          <div class="shop-banner" id="shop-banner" hidden></div>
+          <div class="shop-grid" id="shop-grid"></div>
+        </div>
+        <aside class="shop-preview">
+          <div class="stage-box">
+            <canvas id="shop-stage"></canvas>
+            <div id="shop-swatch" hidden></div>
+            <span class="stage-hint">Glisser pour tourner</span>
+          </div>
+          <div class="seg cls-row" id="shop-cls-row" hidden></div>
+          <div id="shop-detail"></div>
+          <button id="shop-action" class="btn wide">—</button>
+          <p id="shop-msg" class="small"></p>
+        </aside>
+      </div>
+      <footer class="shop-foot muted small">Les Éclats se gagnent en jouant. Les Novas sont la monnaie premium : elles ne se gagnent pas en jouant.</footer>
+    </div>
+  </section>
+  <section id="screen-lobby" class="screen" hidden>
+    <div class="lobby-layout">
+      <div class="panel lobby-head">
+        <div>
+          <div class="muted small">CODE DU SALON</div>
+          <div class="lobby-code" id="lobby-code">----</div>
+        </div>
+        <button id="btn-copy-code" class="btn ghost small">Copier</button>
+        <div class="grow"></div>
+        <div class="lobby-mode" id="lobby-mode">TDM</div>
+      </div>
+      <div class="lobby-teams" id="lobby-teams">
+        <div class="panel team-col team-blue" data-team="blue">
+          <h3>Équipe Bleue</h3>
+          <ul id="lobby-list-blue"></ul>
+          <button class="btn small team-btn" data-team="blue">Rejoindre</button>
+        </div>
+        <div class="panel team-col team-red" data-team="red">
+          <h3>Équipe Rouge</h3>
+          <ul id="lobby-list-red"></ul>
+          <button class="btn small team-btn" data-team="red">Rejoindre</button>
+        </div>
+        <div class="panel team-col team-ffa" data-team="ffa" hidden>
+          <h3>Joueurs</h3>
+          <ul id="lobby-list-ffa"></ul>
+        </div>
+        <div class="panel team-col team-spec" data-team="spectator">
+          <h3>Spectateurs</h3>
+          <ul id="lobby-list-spectator"></ul>
+          <button class="btn small team-btn" data-team="spectator">Observer</button>
+        </div>
+      </div>
+      <div class="panel map-vote" id="map-vote" hidden>
+        <div class="row">
+          <h3>Vote de map</h3>
+          <div class="grow"></div>
+          <div class="vote-timer" id="vote-timer">10</div>
+        </div>
+        <div class="map-cards" id="map-cards"></div>
+      </div>
+      <div class="panel lobby-actions">
+        <button id="btn-lobby-leave" class="btn ghost">Quitter</button>
+        <div class="grow"></div>
+        <button id="btn-lobby-settings" class="btn ghost">Paramètres</button>
+        <button id="btn-ready" class="btn">Prêt</button>
+        <button id="btn-start" class="btn primary" hidden>Lancer le vote</button>
+      </div>
+    </div>
+  </section>
+  <section id="screen-class" class="screen overlay" hidden>
+    <div class="panel class-panel">
+      <h2 id="class-title">Choisis ta classe</h2>
+      <p class="muted small" id="class-hint">Arme principale + pistolet · modifiable à chaque mort</p>
+      <div class="class-cards" id="class-cards"></div>
+      <div class="row gap">
+        <div class="grow"></div>
+        <button id="btn-class-confirm" class="btn primary">Déployer</button>
+      </div>
+    </div>
+  </section>
+  <div id="hud" hidden>
+    <div id="hud-top">
+      <div class="score-box team-blue-bg" id="hud-score-a">0</div>
+      <div class="timer" id="hud-timer">5:00</div>
+      <div class="score-box team-red-bg" id="hud-score-b">0</div>
+    </div>
+    <div class="radar-wrap">
+      <canvas id="hud-radar" width="400" height="400"></canvas>
+      <div id="hud-callout"></div>
+    </div>
+    <div id="hud-killfeed"></div>
+    <div id="hud-medals"></div>
+    <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
+    <div id="hud-damage-ring"></div>
+    <div id="hud-floating"></div>
+    <div id="hud-portal-icons"><span class="pi pi-a"></span><span class="pi pi-b"></span></div>
+    <div id="hud-bottom-left">
+      <div class="hp-row">
+        <div class="hp-value" id="hud-hp">100</div>
+        <div class="hp-bar"><div id="hud-hp-fill"></div></div>
+      </div>
+      <div class="jet-row">
+        <span class="small muted">JETPACK</span>
+        <div class="jet-bar"><div id="hud-jet-fill"></div></div>
+      </div>
+    </div>
+    <div id="hud-bottom-right">
+      <div class="wslots">
+        <span class="ws active" id="hud-slot-1"><kbd>1</kbd><b>AK</b></span>
+        <span class="ws" id="hud-slot-2"><kbd>2</kbd><b>Pistolet</b></span>
+      </div>
+      <div class="weapon-name" id="hud-weapon">AK</div>
+      <div class="ammo"><span id="hud-ammo">30</span><small id="hud-ammo-max">/30</small></div>
+      <div class="reload-bar" id="hud-reload" hidden><div id="hud-reload-fill"></div></div>
+    </div>
+    <div id="hud-scope" hidden></div>
+    <div id="hud-invuln" hidden>PROTECTION</div>
+    <div id="hud-spectating" hidden>
+      <div>SPECTATEUR — <span id="hud-spec-name"></span></div>
+      <div class="small muted">Clic : joueur suivant · Espace : caméra libre</div>
+    </div>
+    <div id="hud-respawn" hidden>Réapparition dans <span id="hud-respawn-t">3</span>s · <span class="small muted">[B] changer de classe</span></div>
+    <div id="hud-toast"></div>
+    <div id="hud-vignette"></div>
+  </div>
+  <div id="scoreboard" class="overlay-panel" hidden></div>
+  <div id="killcam" hidden>
+    <div class="killcam-frame"></div>
+    <div class="killcam-bar">
+      <span class="killcam-rec"><i></i>REPLAY</span>
+      <span class="killcam-tag" id="killcam-tag">KILLCAM</span>
+      <span class="killcam-title" id="killcam-title"></span>
+      <span class="killcam-slow">RALENTI</span>
+      <div class="grow"></div>
+      <span class="killcam-skip" id="killcam-skip"><kbd>Espace</kbd> passer</span>
+    </div>
+    <div class="killcam-progress"><div id="killcam-progress-fill"></div></div>
+  </div>
+  <div id="death" hidden>
+    <div class="death-flash"></div>
+    <div class="death-card">
+      <div class="dc-kicker" id="death-kicker">ÉLIMINÉ PAR</div>
+      <div class="dc-head">
+        <div class="dc-skull"><img src="img/icons/headshot.png" alt="" /></div>
+        <div class="dc-id">
+          <div class="dc-name" id="death-killer">—</div>
+          <div class="dc-tags">
+            <span class="dc-weapon" id="death-weapon">AK</span>
+            <span class="dc-tag head" id="death-head" hidden>HEADSHOT</span>
+            <span class="dc-tag portal" id="death-portal" hidden>PORTAIL</span>
+            <span class="dc-tag streak" id="death-streak"></span>
+          </div>
+        </div>
+      </div>
+      <div class="dc-stats" id="death-stats">
+        <div><b id="death-hp">0</b><span>PV restants</span></div>
+        <div><b id="death-dist">0 m</b><span>Distance</span></div>
+        <div><b id="death-dealt">0</b><span>Tes dégâts</span></div>
+        <div><b id="death-taken">0</b><span>Ses dégâts</span></div>
+        <div><b id="death-kills">0</b><span>Ses kills</span></div>
+      </div>
+    </div>
+    <div class="death-bar">
+      <div class="dc-ring" id="death-ring"><span id="death-time">4</span></div>
+      <div class="dc-respawn">
+        <b>Réapparition</b>
+        <span>dans <em id="death-time-txt">4</em> s</span>
+      </div>
+      <button id="btn-death-class" class="btn small ghost">Changer de classe <kbd>B</kbd></button>
+    </div>
+  </div>
+  <div id="potg-intro" hidden>
+    <div class="pi-band">
+      <div class="pi-kicker">ACTION DU MATCH</div>
+      <div class="pi-name" id="potg-name">—</div>
+      <div class="pi-class" id="potg-class"></div>
+      <div class="pi-chips" id="potg-chips"></div>
+    </div>
+  </div>
+  <section id="screen-end" class="screen overlay" hidden>
+    <div class="panel end-panel">
+      <h1 id="end-title">VICTOIRE</h1>
+      <p id="end-subtitle" class="muted"></p>
+      <div id="end-stats"></div>
+      <div id="end-xp"></div>
+      <div class="row gap">
+        <div class="grow"></div>
+        <button id="btn-end-potg" class="btn ghost">Revoir l'Action du match</button>
+        <button id="btn-end-continue" class="btn primary">Retour au salon</button>
+      </div>
+    </div>
+  </section>
+  <section id="screen-pause" class="screen overlay" hidden>
+    <div class="panel center-panel">
+      <h2>Pause</h2>
+      <button id="btn-pause-resume" class="btn primary wide">Reprendre</button>
+      <button id="btn-pause-class" class="btn wide">Changer de classe</button>
+      <button id="btn-pause-settings" class="btn wide">Paramètres</button>
+      <button id="btn-pause-leave" class="btn ghost wide">Quitter la partie</button>
+    </div>
+  </section>
+  <div id="click-to-play" hidden>Cliquez pour jouer</div>
+  <section id="settings-panel" class="screen overlay" hidden></section>
+  <pre id="debug" hidden></pre>
+  <script type="module" src="arena.min.js"></script>
+</body>
+</html>
